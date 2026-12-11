@@ -1,6 +1,10 @@
 #include <engine/engine.hpp>
 
+/**
+ * @brief Main Entrypoint
+ *
+ * @return 0
+ */
 int main() {
-    engine::print_hello();
     return 0;
 }
