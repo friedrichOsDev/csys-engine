@@ -1,36 +1,58 @@
 #pragma once
 // IWYU pragma: private, include <csys/csys.hpp>
 
-#include <memory>
-#include <spdlog/spdlog.h>
+#include <format>
+#include <string_view>
 
 namespace csys {
+
+enum class LogLevel : unsigned char {
+    Trace,
+    Info,
+    Warn,
+    Error,
+    Critical
+};
 
 class Log {
 public:
     static void Init();
+    static void Shutdown();
+    static bool IsInitialized();
 
-    static std::shared_ptr<spdlog::logger>& GetCoreLogger() { return s_CoreLogger; }
-    static std::shared_ptr<spdlog::logger>& GetClientLogger() { return s_ClientLogger; }
+    static void LogCore(LogLevel level, std::string_view message);
+    static void LogClient(LogLevel level, std::string_view message);
 
-private:
-    static std::shared_ptr<spdlog::logger> s_CoreLogger;
-    static std::shared_ptr<spdlog::logger> s_ClientLogger;
+    template <typename... Args>
+    static void Core(LogLevel level, std::format_string<Args...> fmt, Args&&... args) {
+        if (!IsInitialized()) {
+            return;
+        }
+        LogCore(level, std::format(fmt, std::forward<Args>(args)...));
+    }
+
+    template <typename... Args>
+    static void Client(LogLevel level, std::format_string<Args...> fmt, Args&&... args) {
+        if (!IsInitialized()) {
+            return;
+        }
+        LogClient(level, std::format(fmt, std::forward<Args>(args)...));
+    }
 };
 
 } // namespace csys
 
-#define CSYS_CORE_TRACE(...) ::csys::Log::GetCoreLogger()->trace(__VA_ARGS__)
-#define CSYS_CORE_INFO(...) ::csys::Log::GetCoreLogger()->info(__VA_ARGS__)
-#define CSYS_CORE_WARN(...) ::csys::Log::GetCoreLogger()->warn(__VA_ARGS__)
-#define CSYS_CORE_ERROR(...) ::csys::Log::GetCoreLogger()->error(__VA_ARGS__)
-#define CSYS_CORE_CRITICAL(...) ::csys::Log::GetCoreLogger()->critical(__VA_ARGS__)
+#define CSYS_CORE_TRACE(...)    ::csys::Log::Core(::csys::LogLevel::Trace, __VA_ARGS__)
+#define CSYS_CORE_INFO(...)     ::csys::Log::Core(::csys::LogLevel::Info, __VA_ARGS__)
+#define CSYS_CORE_WARN(...)     ::csys::Log::Core(::csys::LogLevel::Warn, __VA_ARGS__)
+#define CSYS_CORE_ERROR(...)    ::csys::Log::Core(::csys::LogLevel::Error, __VA_ARGS__)
+#define CSYS_CORE_CRITICAL(...) ::csys::Log::Core(::csys::LogLevel::Critical, __VA_ARGS__)
 
-#define CSYS_TRACE(...) ::csys::Log::GetClientLogger()->trace(__VA_ARGS__)
-#define CSYS_INFO(...) ::csys::Log::GetClientLogger()->info(__VA_ARGS__)
-#define CSYS_WARN(...) ::csys::Log::GetClientLogger()->warn(__VA_ARGS__)
-#define CSYS_ERROR(...) ::csys::Log::GetClientLogger()->error(__VA_ARGS__)
-#define CSYS_CRITICAL(...) ::csys::Log::GetClientLogger()->critical(__VA_ARGS__)
+#define CSYS_TRACE(...)         ::csys::Log::Client(::csys::LogLevel::Trace, __VA_ARGS__)
+#define CSYS_INFO(...)          ::csys::Log::Client(::csys::LogLevel::Info, __VA_ARGS__)
+#define CSYS_WARN(...)          ::csys::Log::Client(::csys::LogLevel::Warn, __VA_ARGS__)
+#define CSYS_ERROR(...)         ::csys::Log::Client(::csys::LogLevel::Error, __VA_ARGS__)
+#define CSYS_CRITICAL(...)      ::csys::Log::Client(::csys::LogLevel::Critical, __VA_ARGS__)
 
 #ifdef CSYS_RELEASE
     #undef CSYS_CORE_TRACE
