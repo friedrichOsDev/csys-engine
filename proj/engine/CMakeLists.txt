@@ -1,11 +1,19 @@
 add_library(engine STATIC
-    src/engine.cpp
+    src/core/log.cpp
 )
 
-add_library(csys-engine::engine ALIAS engine)
+add_library(csys::engine ALIAS engine)
 
 target_include_directories(engine PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+target_precompile_headers(engine PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/pch.hpp
+)
+
+target_link_libraries(engine PUBLIC
+    spdlog::spdlog
 )
 
 target_compile_definitions(engine PUBLIC
