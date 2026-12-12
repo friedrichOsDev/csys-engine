@@ -6,4 +6,4 @@ target_link_libraries(sandbox PRIVATE
     csys::engine
 )
 
-csys_set_project_warnings(engine)
+csys_set_project_warnings(sandbox)
