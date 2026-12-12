@@ -7,3 +7,4 @@ target_link_libraries(runtime PRIVATE
 )
 
 csys_set_project_warnings(runtime)
+csys_enable_sanitizers(runtime)

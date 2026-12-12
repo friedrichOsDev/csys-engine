@@ -16,7 +16,17 @@
       "displayName": "Debug Build",
       "inherits": "base",
       "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Debug"
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CSYS_ENABLE_SANITIZERS": "OFF"
+      }
+    },
+    {
+      "name": "asan-ubsan",
+      "displayName": "Debug + ASan/UBSan",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CSYS_ENABLE_SANITIZERS": "ON"
       }
     },
     {
@@ -24,7 +34,8 @@
       "displayName": "Release Build",
       "inherits": "base",
       "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Release"
+        "CMAKE_BUILD_TYPE": "Release",
+        "CSYS_ENABLE_SANITIZERS": "OFF"
       }
     }
   ],
@@ -32,6 +43,10 @@
     {
       "name": "debug",
       "configurePreset": "debug"
+    },
+    {
+      "name": "asan-ubsan",
+      "configurePreset": "asan-ubsan"
     },
     {
       "name": "release",

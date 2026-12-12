@@ -7,3 +7,4 @@ target_link_libraries(sandbox PRIVATE
 )
 
 csys_set_project_warnings(sandbox)
+csys_enable_sanitizers(sandbox)

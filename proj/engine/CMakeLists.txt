@@ -22,3 +22,4 @@ target_compile_definitions(engine PUBLIC
 )
 
 csys_set_project_warnings(engine)
+csys_enable_sanitizers(engine)
