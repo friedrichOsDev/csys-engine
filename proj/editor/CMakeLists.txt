@@ -5,3 +5,5 @@ add_executable(editor
 target_link_libraries(editor PRIVATE
     csys::engine
 )
+
+csys_set_project_warnings(engine)

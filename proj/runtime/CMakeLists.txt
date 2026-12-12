@@ -5,3 +5,5 @@ add_executable(runtime
 target_link_libraries(runtime PRIVATE
     csys::engine
 )
+
+csys_set_project_warnings(engine)

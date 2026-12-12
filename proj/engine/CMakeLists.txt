@@ -20,3 +20,5 @@ target_compile_definitions(engine PUBLIC
     $<$<CONFIG:Debug>:CSYS_DEBUG>
     $<$<CONFIG:Release>:CSYS_RELEASE>
 )
+
+csys_set_project_warnings(engine)
