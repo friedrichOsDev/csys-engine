@@ -1,5 +1,7 @@
 add_library(engine STATIC
     src/core/log.cpp
+    src/core/application.cpp
+    src/core/entrypoint.cpp
 )
 
 add_library(csys::engine ALIAS engine)

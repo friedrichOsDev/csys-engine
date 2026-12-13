@@ -1,20 +1,11 @@
 #pragma once
 
 // IWYU pragma: begin_exports
-#include <algorithm>
-#include <array>
-#include <cstdint>
-#include <functional>
-#include <memory>
-#include <optional>
-#include <span>
-#include <string>
+#include <format>
 #include <string_view>
-#include <unordered_map>
-#include <unordered_set>
+#include <memory>
+#include <atomic>
 #include <utility>
-#include <vector>
 
-#include <spdlog/spdlog.h>
-#include <spdlog/sinks/stdout_color_sinks.h>
+#include <csys/core/platform.h>
 // IWYU pragma: end_exports

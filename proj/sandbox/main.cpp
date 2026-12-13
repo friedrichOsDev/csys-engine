@@ -1,13 +1,15 @@
 #include <csys/csys.hpp>
 
-int main() {
-
-    csys::Log::Init();
-    CSYS_INFO("Sandbox has started.");
-    for (int i = 0; i < 10; i++) {
-        CSYS_CORE_TRACE("{}", i);
+class Sandbox : public csys::Application {
+public:
+	Sandbox() {
+        CSYS_TRACE("Sandbox created");
     }
-    csys::Log::Shutdown();
+	~Sandbox() {
+        CSYS_TRACE("Sandbox destroyed");
+    }
+};
 
-    return 0;
+std::unique_ptr<csys::Application> csys::CreateApplication() {
+    return std::make_unique<Sandbox>();
 }
