@@ -14,7 +14,7 @@ Application::~Application() {
 
 void Application::Run() {
     int i = 0;
-    while (m_Running) {
+    while (IsRunning()) {
         i++;
         if (i == 1000) {
             RequestStop();

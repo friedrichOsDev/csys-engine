@@ -9,6 +9,7 @@ compile_commands.json
 Makefile
 *.ninja
 .clangd
+repomix-output.xml
 
 # --- Kompilierte Binärdateien & Bibliotheken ---
 *.o
