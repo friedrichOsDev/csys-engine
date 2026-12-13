@@ -64,4 +64,4 @@ public:
     EVENT_CLASS_TYPE(KeyTyped)
 };
 
-}
+} // namespace csys

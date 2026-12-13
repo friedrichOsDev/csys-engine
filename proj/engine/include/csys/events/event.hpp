@@ -1,7 +1,7 @@
 #pragma once
 // IWYU pragma: private, include <csys/csys.hpp>
 
-#include <csys/core/base.h>
+#include "csys/core/base.hpp"
 
 namespace csys {
 

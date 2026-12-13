@@ -9,6 +9,6 @@
 
 namespace csys {
     std::unique_ptr<Application> CreateApplication();
-}
+} // namespace csys
 
 #endif
