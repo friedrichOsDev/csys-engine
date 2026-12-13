@@ -2,6 +2,7 @@
 // IWYU pragma: private, include <csys/csys.hpp>
 
 #include <atomic>
+#include <csys/events/event.hpp>
 #include <memory>
 
 namespace csys {
@@ -10,6 +11,8 @@ class Application {
 public:
     Application();
     virtual ~Application();
+
+    void OnEvent(Event& e);
 
     // prevents accidental copying when using unique pointers
     Application(const Application&) = delete;
