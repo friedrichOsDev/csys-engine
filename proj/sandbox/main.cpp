@@ -10,6 +10,6 @@ public:
     }
 };
 
-std::unique_ptr<csys::Application> csys::CreateApplication() {
-    return std::make_unique<Sandbox>();
+csys::Scope<csys::Application> csys::CreateApplication() {
+    return CreateScope<Sandbox>();
 }

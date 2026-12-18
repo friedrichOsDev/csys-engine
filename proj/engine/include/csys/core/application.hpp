@@ -1,9 +1,9 @@
 #pragma once
 // IWYU pragma: private, include <csys/csys.hpp>
 
-#include <atomic>
-#include <csys/events/event.hpp>
-#include <memory>
+#include "csys/core/base.hpp"
+#include "csys/events/event.hpp"
+#include "csys/core/window.hpp"
 
 namespace csys {
 
@@ -21,13 +21,14 @@ public:
     Application& operator=(Application&&) = delete;
 
     virtual void Run();
-    void RequestStop() { m_Running.store(false, std::memory_order_relaxed); }
-    bool IsRunning() const { return m_Running.load(std::memory_order_relaxed); }
+    void RequestStop() { AtomicWrite(m_Running, false); }
+    bool IsRunning() const { return AtomicRead(m_Running); }
 
 private:
-    std::atomic<bool> m_Running{true};
+    Atomic<bool> m_Running{true};
+    Scope<Window> m_Window;
 };
 
-std::unique_ptr<Application> CreateApplication();
+Scope<Application> CreateApplication();
 
 } // namespace csys

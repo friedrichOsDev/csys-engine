@@ -7,6 +7,8 @@
 #include <atomic>
 #include <utility>
 #include <sstream>
+#include <functional>
+#include <filesystem>
 
-#include <csys/core/platform.h>
+#include <csys/core/base.hpp>
 // IWYU pragma: end_exports
