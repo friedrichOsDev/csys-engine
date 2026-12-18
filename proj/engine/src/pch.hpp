@@ -9,6 +9,8 @@
 #include <sstream>
 #include <functional>
 #include <filesystem>
+#include <cstdint>
+#include <stdexcept>
 
 #include <csys/core/base.hpp>
 // IWYU pragma: end_exports

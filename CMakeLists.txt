@@ -14,7 +14,10 @@ include(Sanitizers)
 
 add_subdirectory(extern)
 
+enable_testing()
+
 add_subdirectory(proj/engine)
 add_subdirectory(proj/sandbox)
 add_subdirectory(proj/runtime)
 add_subdirectory(proj/editor)
+add_subdirectory(tests)

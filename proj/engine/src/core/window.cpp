@@ -12,6 +12,7 @@ Scope<Window> Window::Create(const WindowProps& props) {
         return CreateScope<LinuxWindow>(props);
     #else
         CSYS_CORE_ASSERT(false, "Unknown platform!");
+        throw std::runtime_error("Unknown platform!");
         return nullptr;
     #endif
 }

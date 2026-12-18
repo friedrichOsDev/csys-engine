@@ -1,8 +1,10 @@
 #pragma once
 
+#include <cstdint>
+
 namespace csys {
 
-using MouseCode = uint16_t;
+using MouseCode = uint32_t;
 
 namespace Mouse {
 

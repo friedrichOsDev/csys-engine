@@ -1,8 +1,10 @@
 #pragma once
 
+#include <cstdint>
+
 namespace csys {
 
-using KeyCode = uint16_t;
+using KeyCode = uint32_t;
 
 namespace Key {
 

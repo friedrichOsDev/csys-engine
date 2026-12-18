@@ -7,6 +7,7 @@
 
 #include <GLFW/glfw3.h>
 #include <GL/gl.h>
+#include <stdexcept>
 
 namespace csys {
 
@@ -39,6 +40,9 @@ void LinuxWindow::Init(const WindowProps& props) {
         glfwSetErrorCallback(GLFWErrorCallback);
         int success = glfwInit();
         CSYS_CORE_ASSERT(success, "Could not initialize GLFW!");
+        if (!success) {
+            throw std::runtime_error("Could not initialize GLFW!");
+        }
         (void)success;
     }
 
@@ -52,7 +56,12 @@ void LinuxWindow::Init(const WindowProps& props) {
         m_Data.Title.c_str(),
         nullptr,
         nullptr);
+
     CSYS_CORE_ASSERT(m_Window != nullptr, "Could not create GLFW window!");
+    if (m_Window == nullptr) {
+        glfwTerminate();
+        throw std::runtime_error("Could not create GLFW window!");
+    }
     ++s_GLFWWindowCount;
 
     glfwMakeContextCurrent(m_Window);
